@@ -1,0 +1,1 @@
+Put your project photos in this folder (JPG, PNG or WebP). Then write their file names in my-details.js.
