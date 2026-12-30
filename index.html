@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vastukatha architecture studio</title>
+<meta name="claude:search" content="A portfolio website for Vastukatha, an architecture and engineering studio. Visitors open from a black cover where flowing white pen lines draw a loose abstract scribble around the logo, browse a black-and-white project grid that turns to colour, filter by project type, and read about services and how to get in touch. Also: architect portfolio, engineering firm site, design studio homepage.">
+<meta name="description" content="Vastukatha is an architecture and engineering studio. See our projects, services and how to get in touch.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Italiana&family=Reenie+Beanie&family=Rozha+One&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color-scheme:dark;--bg:#000;--ink:#fff;--dim:#a3a3a3;--line:#3a3a3a;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body[data-view=about]{color-scheme:light;--bg:#fff;--ink:#1b1b1b;--dim:#636363;--line:#cfcfcf}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1,h2{font-weight:500;line-height:1.08;text-wrap:balance}h1{font-size:clamp(32px,4.4vw,52px)}h2{font-size:28px}h3{font-size:18px;font-weight:600}
+p{max-width:62ch}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+:focus-visible{outline:2px solid #e0b354;outline-offset:4px}
+.mark{font:400 21px/1 Italiana,Georgia,serif;text-decoration:none;display:block}
+.dev{display:block;font-family:"Rozha One","Kohinoor Devanagari","Nirmala UI","Noto Serif Devanagari","Noto Sans Devanagari",serif;font-weight:400;line-height:1.35}.mark .dev{font-size:35px}
+.menu a,.menu button{display:flex;align-items:center;min-height:36px;color:var(--dim);text-decoration:none}
+.menu a:hover,.menu button:hover,.menu [aria-current],.menu [aria-pressed=true]{color:var(--ink)}
+.menu [aria-current],.menu [aria-pressed=true]{font-weight:600}
+.sk{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+#home{min-height:100vh;display:grid;grid-template-rows:1fr auto auto;justify-items:center;padding:16px 20px 32px}
+.stage{display:grid;place-items:center;align-self:center;width:min(1900px,100%,150vh);container-type:inline-size}
+.stage>*{grid-area:1/1}.stage h1{z-index:1}
+#home svg{width:100%;height:auto;aspect-ratio:5/2;stroke-width:1.15}
+#home h1{font:400 clamp(17px,2.1cqw,40px)/1 Italiana,Georgia,serif;margin-top:6px;text-align:center}
+#home .dev{position:relative;font-size:66px;font-size:clamp(38px,7.8cqw,150px)}
+#home .dev::after{content:"";position:absolute;left:-.55em;right:-.55em;top:var(--roof,.4em);height:.06em;background:currentColor}
+#home p{color:var(--dim);margin:12px 0 18px;text-align:center}
+#home .menu a{justify-content:center;min-height:40px;font-size:18px}
+/* Opening: white panels part, the logo rises out of the dark, the sketch draws itself */
+#home::before,#home::after{content:"";position:fixed;left:0;right:0;z-index:5;background:#fff;pointer-events:none;animation:up 3.6s .35s cubic-bezier(.6,0,.25,1) both}
+#home::before{top:0;height:var(--y,62vh)}#home::after{top:var(--y,62vh);bottom:0;animation-name:down}
+@keyframes up{from{transform:translateY(-5px)}to{transform:translateY(-101%)}}
+@keyframes down{from{transform:translateY(5px)}to{transform:translateY(101%)}}
+#home h1{animation:show 3.6s .9s ease both}#home p,#home nav{animation:show 2s 2.6s ease both}
+@keyframes show{from{opacity:0}}
+#draw path{stroke-dasharray:1 1.1;animation:d 3s ease-in-out both}
+#draw text{fill:currentColor;stroke:none;opacity:.8;font:27px "Reenie Beanie","Bradley Hand",cursive;animation:w 1.8s linear both}
+@keyframes w{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -3% -20% 0)}}
+@keyframes d{from{stroke-dashoffset:1.05}to{stroke-dashoffset:0}}
+#home.done::before,#home.done::after{display:none}#home.done *{animation:none!important}
+
+#site{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:34px 20px 34px 28px;display:flex;flex-direction:column}
+aside .filters{margin-top:auto}aside nav{margin-top:28px}
+main{padding:34px 34px 60px 14px}
+#v-works{padding-top:64px}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px;grid-auto-flow:dense}
+#grid .w{grid-column:span 2}
+#grid button{display:block;width:100%}
+#grid .pic{display:block;width:100%;height:clamp(170px,18.5vw,520px);filter:grayscale(1) contrast(1.08);transition:filter .35s}
+#grid button:hover .pic,#grid button:focus-visible .pic{filter:none}
+@media(hover:none){#grid .pic{filter:none}}
+#grid span{display:block;margin-top:8px;font-size:15px;line-height:1.35}#grid i{font-style:normal;color:var(--dim)}
+.note{margin-top:44px;font-size:14px;color:var(--dim)}
+
+#v-about{position:relative;max-width:1240px;padding-top:40px}
+#v-about>.sk{position:absolute;top:-10px;left:-40px;width:min(620px,56%);color:#e6e6e6;z-index:-1}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;min-height:min(600px,78vh)}
+.intro p{margin-top:20px;font-size:18px}
+.intro svg{width:100%;display:block}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:56px}
+.cols li{padding:18px 0;border-top:1px solid var(--line)}.cols h2{margin-bottom:22px}.cols p{color:var(--dim)}
+
+#v-contact{min-height:calc(100vh - 94px);display:flex;flex-direction:column;justify-content:center;max-width:900px}
+#v-contact>p{margin:18px 0 40px;font-size:18px;color:var(--dim)}
+#v-contact dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}
+#v-contact dt{color:var(--dim)}#v-contact dd{font-size:clamp(18px,2.2vw,24px);line-height:1.3;overflow-wrap:anywhere}
+
+dialog{width:min(1040px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;background:#111;color:#fff}
+dialog::backdrop{background:#000d}
+dialog .pic{display:block;width:100%;height:min(54vh,480px)}
+dialog div{padding:24px 28px 28px}dialog p{margin:10px 0 18px;color:#c9c9c9}
+dialog button{min-height:44px;margin-right:26px;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:820px){
+#site{display:block}aside{position:static;height:auto;padding:22px 20px 0;display:block}
+aside nav,aside .filters{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}aside .menu>*{min-height:44px}
+aside .filters{border-top:1px solid var(--line);margin-top:6px}
+main{padding:20px 20px 48px}#v-works{padding-top:0}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}#grid .pic{height:clamp(150px,34vw,270px)}
+#v-about{padding-top:12px}.intro,.cols{grid-template-columns:minmax(0,1fr);gap:32px}.intro{min-height:0}
+#v-contact{min-height:0;padding-top:28px}#v-contact dl div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#home::before,#home::after{display:none}#home *{animation:none!important}#grid .pic{transition:none}}
+.pic{object-fit:cover;background:#1a1a1a}
+#pic{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}#pic .pic{flex:0 0 100%;width:100%;scroll-snap-align:start}#pic img.pic{object-fit:contain;background:#000}
+#oops{position:fixed;inset:auto 0 0;z-index:9;margin:0;max-width:none;padding:14px 20px;background:#ffe08a;color:#222}
+/* Every screen: upright phones, sideways phones, tablets, laptops, large monitors */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@supports(height:100svh){body,#home,#site{min-height:100svh}}
+@supports(height:100dvh){aside{height:100dvh}}
+aside{overflow-y:auto}
+dialog{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:820px){aside{height:auto;overflow:visible}}
+@media(max-width:600px) and (orientation:portrait){.stage{width:100%}#home svg{height:52vh;aspect-ratio:auto}#draw .lo{transform:translate(18px,-30px) scale(.58);stroke-width:1.7}#draw .de{display:none}
+#home .dev{font-size:clamp(54px,18cqw,96px)}#home h1{font-size:26px}}
+@media(max-height:560px){
+#home{padding:8px 20px 10px}.stage{width:min(100%,175vh)}
+#home p{margin:0 0 2px;font-size:14px}#home nav{display:flex;gap:0 34px}#home .menu a{min-height:44px;font-size:16px}
+dialog .pic{height:46vh}}
+@media(max-height:560px) and (min-width:821px){aside{padding-block:14px}aside .filters{margin-top:10px}aside nav{margin-top:10px}.menu a,.menu button{min-height:30px}#v-works{padding-top:0}}
+@media(hover:none) and (min-width:821px){.menu a,.menu button{min-height:44px}}
+@media(min-width:1800px) and (min-height:900px){
+body{font-size:20px}#home .menu a{font-size:23px;min-height:50px}#home p{font-size:21px}
+#site{grid-template-columns:270px minmax(0,1fr)}aside{padding:48px 24px 48px 44px}main{padding:48px 48px 80px 14px}
+.mark{font-size:28px}.mark .dev{font-size:47px}.menu a,.menu button{min-height:46px}
+#grid{gap:36px 28px}#grid span{font-size:19px}.note{font-size:17px}
+#v-about{max-width:1700px}.intro p,#v-contact>p{font-size:23px}h1{font-size:68px}h2{font-size:36px}h3{font-size:23px}
+#v-contact{max-width:1200px}#v-contact dl div{grid-template-columns:190px minmax(0,1fr)}#v-contact dd{font-size:30px}
+dialog{width:min(1500px,80vw)}dialog .pic{height:58vh}}
+@media print{#home::before,#home::after{display:none}}
+</style>
+</head>
+<body data-view="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="room">
+<path pathLength="1" d="M20 424c150-8 260 6 420-2s330 8 480-1 190-4 262 2"/>
+<path pathLength="1" d="M60 440c200 12 380-6 560 6s300-8 500 4"/>
+<path pathLength="1" d="M40 300c50-50 80-90 118-128 26 30 44 54 66 74 30-44 62-92 98-134 24 28 40 58 62 84"/>
+<path pathLength="1" d="M158 172c-6 22-2 34-12 52M322 112c-8 30 2 50-12 78"/>
+<path pathLength="1" d="M840 214c30-34 56-70 86-98 34 34 60 78 92 108 24-22 44-40 64-54 40 34 70 70 100 98"/>
+<path pathLength="1" d="M386 186c120-5 210 3 330-1M378 176c120-4 230 3 344-1M386 186c3 36-2 70 1 106 110-4 210 3 328-1M378 176l8 10"/>
+<path pathLength="1" d="M446 294c-3 40 3 80 0 126M716 292c3 44-2 84 1 128"/>
+<path pathLength="1" d="M412 206c70-3 140 2 204 0 2 22-1 44 1 66-70 3-136-2-204 0-3-22 2-44-1-66M463 205c2 22-1 44 1 67M514 206c-2 22 2 44 0 66M565 205c2 24-1 44 1 67"/>
+<path pathLength="1" d="M474 318c46-3 90 2 134 0 2 34-2 66 1 100M474 318c-3 34 2 66 0 101M518 318c2 34-1 66 1 101M563 318c-2 34 2 66 0 101"/>
+<path pathLength="1" d="M636 420c2-30-2-60 1-90 16-3 32 1 48 0 2 30-2 60 1 90M676 376l1 8"/>
+<path pathLength="1" d="M716 420c3-120-3-230 1-352 30-4 62 3 94-1 3 122-3 232 1 354M706 58c40-3 78 2 116-1M706 58l11 10M822 57l-11 10"/>
+<path pathLength="1" d="M738 96c18-2 34 1 50 0M738 126c18-2 34 1 50 0M738 156c18-2 34 1 50 0M738 186c18-2 34 1 50 0M738 216c18-2 34 1 50 0M738 246c18-2 34 1 50 0M738 276c18-2 34 1 50 0"/>
+<path pathLength="1" d="M738 90c2 70-2 130 0 196M788 90c-2 66 2 130 0 196M763 90c2 66-1 130 0 196"/>
+<path pathLength="1" d="M388 294c-2 42 2 84 0 128M400 294c2 42-1 84 1 128"/>
+<path pathLength="1" d="M360 146c120-3 240 2 362 0M368 138l-14 16M730 138l-14 16M366 168l1-16M722 168l-1-16"/>
+<path pathLength="1" d="M846 62c2 120-2 240 0 358M838 70l16-14M838 428l16-14"/>
+<path pathLength="1" d="M884 330c90-4 180 3 276 0M884 372c90-4 180 3 276 0M884 330c2 14-1 28 0 42M1160 330c-2 14 2 28 0 42"/>
+<path pathLength="1" d="M884 372l46-42 46 42 46-42 46 42 46-42 46 42M930 330l1 42M976 330l-1 42M1022 330l1 42M1068 330l-1 42M1114 330l1 42"/>
+<path pathLength="1" d="M914 372c4 18 0 34 2 52M930 372c-2 18 2 34 0 52M1116 372c2 18-2 34 0 52M1132 372c2 18-1 34 1 52"/>
+<path pathLength="1" d="M966 330c-2-10 0-18 4-26 6 8 8 16 6 26M970 303c-9-2-7-14 1-13s7 12-1 13M994 330c-1-9 0-16 4-22 5 7 6 14 5 22M998 307c-8-2-6-12 1-11s6 10-1 11"/>
+<path pathLength="1" d="M84 422c2-32-2-62 0-92 22-18 42-34 64-50 22 18 44 32 66 50 2 30-2 62 0 92M74 338l74-58 76 58M130 422c1-20-1-38 0-56 12-2 24 1 36 0 1 20-1 38 0 56M112 340c8-1 16 0 22 0 1 6 0 12 0 16-8 1-16 0-22 0z"/>
+<path pathLength="1" d="M284 422c4-40-2-76 2-112M286 372c-12-10-20-18-26-30M287 350c10-8 18-18 24-28M286 312c-34 8-56-18-42-44-10-30 22-50 42-40 24-14 54 8 44 38 14 28-14 52-44 46"/>
+<path pathLength="1" d="M584 422c-2-16 0-28 5-38 8 10 10 24 8 38M590 383c-10-2-8-16 1-15s8 14-1 15"/>
+<path pathLength="1" d="M400 452c140-4 290 4 440 0M400 445l1 14M560 445l-1 14M716 445l1 14M838 445l-1 14"/>
+<path pathLength="1" d="M400 476c-15 0-15-20 0-20s15 20 0 20M560 476c-15 0-15-20 0-20s15 20 0 20M716 476c-15 0-15-20 0-20s15 20 0 20"/>
+</g></defs></svg>
+
+<section id="home">
+<div class="stage"><svg class="sk" id="draw" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path pathLength="1" opacity="1" style="animation-delay:1.2s;animation-duration:6s" d="M24 352C27.2 341.6 34.4 297.2 40.0 300.0C45.6 302.8 46.0 368.0 52.0 366.0C58.0 364.0 63.6 288.8 70.0 290.0C76.4 291.2 76.4 366.4 84.0 372.0C91.6 377.6 99.6 320.0 108.0 318.0C116.4 316.0 122.7 362.7 126.0 362.0C129.3 361.3 135.2 333.1 124.4 314.7C113.6 296.2 85.7 292.4 71.9 269.8C58.2 247.2 54.7 229.4 55.6 201.7C56.6 174.1 56.5 152.0 76.8 131.5C97.1 111.1 126.9 107.6 157.2 99.4C187.5 91.3 204.1 86.9 228.2 90.8C252.2 94.7 260.5 104.5 277.5 119.0C294.4 133.5 304.8 146.7 312.8 163.3C320.9 179.8 317.5 182.8 317.6 201.6C317.7 220.5 319.2 241.3 313.3 257.6C307.5 273.8 303.7 274.3 288.4 282.8C273.2 291.2 258.7 298.6 237.1 300.0C215.5 301.4 200.7 296.0 180.3 289.6C159.8 283.3 144.5 282.9 134.8 268.2C125.0 253.5 126.0 231.4 131.5 216.3C136.9 201.2 151.9 201.1 161.9 192.6C171.9 184.1 170.1 179.9 181.6 173.8C193.1 167.7 206.4 162.8 219.5 162.2C232.5 161.5 234.2 165.8 246.7 170.6C259.2 175.4 271.1 180.3 281.9 186.2C292.6 192.1 299.0 192.2 300.6 200.0C302.2 207.7 296.4 216.2 289.9 224.8C283.3 233.4 276.9 236.4 267.9 243.0C258.9 249.6 254.7 255.9 244.9 257.9C235.0 259.9 225.1 257.6 218.5 253.0C212.0 248.4 212.4 240.4 212.2 234.7C212.0 229.1 207.6 232.5 217.6 224.7C227.5 217.0 245.5 198.1 262.0 196.0C278.5 193.9 288.8 200.8 300.0 214.0C311.2 227.2 319.6 244.8 318.0 262.0C316.4 279.2 290.4 288.0 292.0 300.0C293.6 312.0 313.2 325.2 326.0 322.0C338.8 318.8 353.2 296.0 356.0 284.0C358.8 272.0 347.6 258.8 340.0 262.0C332.4 265.2 315.6 282.4 318.0 300.0C320.4 317.6 333.2 334.4 352.0 350.0C370.8 365.6 392.0 378.8 412.0 378.0C432.0 377.2 448.4 355.6 452.0 346.0C455.6 336.4 437.2 326.8 430.0 330.0C422.8 333.2 407.2 351.2 416.0 362.0C424.8 372.8 447.6 384.4 474.0 384.0C500.4 383.6 520.8 360.0 548.0 360.0C575.2 360.0 581.6 381.6 610.0 384.0C638.4 386.4 663.6 370.4 690.0 372.0C716.4 373.6 718.8 393.2 742.0 392.0C765.2 390.8 783.2 367.6 806.0 366.0C828.8 364.4 846.0 380.4 856.0 384.0"/>
+<path pathLength="1" class="lo" opacity="0.9" style="animation-delay:5.6s;animation-duration:4.6s" d="M856 384C866.4 381.7 888.5 378.5 910.0 372.0C931.5 365.5 958.3 356.3 968.0 350.0C977.7 343.7 972.2 344.6 960.2 339.3C948.2 334.1 924.4 331.3 905.7 322.7C887.0 314.1 874.4 301.8 862.9 294.7C851.3 287.5 843.3 286.9 845.6 285.5C848.0 284.1 859.0 284.2 874.9 287.5C890.7 290.7 909.2 295.9 928.1 302.3C946.9 308.7 968.1 315.1 973.0 320.6C977.9 326.1 969.5 343.0 953.7 330.8C937.8 318.5 906.7 285.5 890.6 256.9C874.6 228.3 875.4 205.8 870.2 182.0C865.1 158.3 855.8 133.1 863.9 133.4C872.1 133.6 896.7 160.8 912.6 183.3C928.5 205.8 930.9 221.7 946.6 250.5C962.4 279.2 992.4 314.8 994.5 332.8C996.6 350.7 973.2 347.5 957.5 343.7C941.9 340.0 924.6 324.2 913.0 313.1C901.4 302.1 900.9 296.1 897.3 286.1C893.7 276.1 887.9 265.8 894.2 261.1C900.5 256.4 918.3 256.7 930.2 261.6C942.1 266.5 946.7 274.8 956.2 286.5C965.8 298.1 977.1 316.1 979.8 322.3C982.4 328.4 976.8 342.5 970.1 318.2C963.5 294.0 942.6 235.7 945.3 196.0C947.9 156.2 971.6 135.1 984.0 111.6C996.4 88.0 1000.7 65.6 1009.8 73.6C1018.8 81.7 1028.8 122.3 1031.1 153.5C1033.3 184.7 1028.8 199.7 1021.5 235.8C1014.2 272.0 1002.8 325.5 993.0 341.5C983.1 357.5 969.5 336.2 970.3 318.8C971.1 301.4 984.9 269.1 997.2 251.0C1009.5 232.9 1021.4 231.2 1034.3 224.7C1047.1 218.1 1060.8 211.2 1064.1 217.0C1067.5 222.8 1058.8 237.8 1051.6 254.7C1044.4 271.7 1038.2 288.4 1026.5 305.4C1014.9 322.3 996.7 339.6 991.0 342.7C985.4 345.7 986.2 341.1 997.2 321.1C1008.2 301.1 1027.8 263.7 1048.2 238.7C1068.7 213.7 1086.1 203.4 1103.4 190.9C1120.8 178.4 1137.6 167.3 1138.3 173.7C1138.9 180.0 1123.1 200.8 1106.8 223.8C1090.6 246.8 1074.6 270.1 1053.8 293.3C1033.0 316.6 1010.1 339.1 998.6 344.6C987.1 350.2 984.4 332.9 994.0 322.2C1003.6 311.5 1024.3 294.6 1048.7 288.9C1073.0 283.3 1102.9 290.0 1120.7 293.0C1138.5 295.9 1143.6 297.4 1141.4 304.2C1139.2 311.0 1126.4 320.5 1109.3 328.2C1092.2 335.8 1076.5 339.6 1052.4 344.2C1028.3 348.7 994.0 350.4 983.9 351.9C973.8 353.4 987.3 348.1 1000.0 352.0C1012.7 355.9 1032.3 374.3 1050.0 372.0C1067.7 369.7 1086.6 348.8 1092.0 340.0C1097.4 331.2 1083.4 323.7 1078.0 326.0C1072.6 328.3 1055.9 344.3 1064.0 352.0C1072.1 359.7 1096.2 367.5 1120.0 366.0C1143.8 364.5 1174.9 348.2 1188.0 344.0"/>
+<path pathLength="1" class="de" opacity="0.4" style="animation-delay:3s;animation-duration:4.6s" d="M48 167C59.7 153.1 79.9 115.9 108.4 96.4C137.0 76.9 153.2 71.9 190.3 69.8C227.4 67.7 266.7 70.6 293.8 86.0C320.9 101.4 316.7 121.2 325.7 147.0C334.8 172.8 339.2 189.2 338.8 214.9C338.4 240.6 335.4 254.4 323.7 275.5C312.0 296.6 305.6 308.9 280.4 320.4C255.3 331.8 226.4 334.7 198.0 332.7C169.5 330.8 158.6 326.4 138.2 310.7C117.8 295.1 98.8 277.4 95.9 254.5C93.0 231.6 110.3 213.2 123.7 196.0C137.0 178.8 148.7 180.0 162.6 168.5C176.5 156.9 179.4 142.8 193.2 138.2C206.9 133.7 211.1 141.8 231.4 145.7C251.8 149.7 280.7 146.3 294.9 158.1C309.1 169.9 304.7 191.4 302.5 204.8C300.4 218.3 294.9 215.8 284.3 225.4C273.8 235.1 263.9 248.7 249.6 253.1C235.3 257.5 212.6 248.2 212.6 247.5C212.7 246.9 226.5 251.5 250.0 250.0C273.5 248.5 305.6 250.8 330.0 240.0C354.4 229.2 367.6 210.4 372.0 196.0C376.4 181.6 360.4 168.0 352.0 168.0C343.6 168.0 323.6 188.4 330.0 196.0C336.4 203.6 373.2 204.0 384.0 206.0"/>
+<path pathLength="1" class="lo" opacity="0.38" style="animation-delay:6.6s;animation-duration:3.4s" d="M955 335C946.6 320.7 922.2 292.3 911.8 261.5C901.4 230.6 895.2 195.0 900.7 174.4C906.3 153.8 927.1 149.1 940.7 154.1C954.3 159.1 960.8 182.2 971.4 200.4C982.0 218.6 991.8 224.1 995.8 248.9C999.7 273.7 1002.5 313.7 991.8 329.3C981.2 344.9 962.5 335.8 940.4 330.1C918.3 324.5 899.7 315.0 876.8 299.9C853.9 284.8 833.1 264.4 821.1 251.6C809.2 238.7 806.0 232.2 814.6 233.1C823.3 233.9 847.8 243.2 866.3 255.9C884.8 268.7 892.4 284.8 910.7 299.4C928.9 313.9 951.1 328.1 961.2 331.5C971.3 335.0 961.4 335.0 963.1 317.5C964.8 300.0 960.2 272.7 969.9 240.6C979.7 208.5 998.1 171.6 1013.8 150.7C1029.5 129.7 1045.0 122.6 1051.5 131.5C1058.0 140.3 1052.8 167.8 1047.6 196.8C1042.5 225.9 1034.9 254.4 1024.8 282.4C1014.6 310.5 1001.5 333.9 995.0 342.6C988.4 351.3 983.0 343.9 990.5 327.7C998.1 311.4 1012.1 274.0 1034.2 258.2C1056.2 242.4 1083.1 244.5 1105.4 245.5C1127.6 246.6 1149.4 255.3 1150.0 263.8C1150.5 272.3 1125.2 279.9 1108.0 289.6C1090.7 299.2 1086.2 301.1 1060.2 314.1C1034.2 327.0 989.5 348.7 972.7 357.0"/>
+<path pathLength="1" opacity="0.5" style="animation-delay:3.8s;animation-duration:3.4s" d="M338 142C342.9 138.6 363.7 119.7 372.0 118.0C380.3 116.3 389.4 134.9 396.0 130.0C402.6 125.1 410.0 88.6 418.0 84.0C426.0 79.4 444.6 100.0 452.0 98.0C459.4 96.0 464.0 68.0 470.0 70.0C476.0 72.0 484.0 107.1 494.0 112.0C504.0 116.9 531.1 109.7 540.0 104.0C548.9 98.3 548.9 74.6 556.0 72.0C563.1 69.4 582.0 89.7 590.0 86.0C598.0 82.3 604.9 45.1 612.0 46.0C619.1 46.9 632.0 86.6 640.0 92.0C648.0 97.4 660.9 81.4 668.0 84.0C675.1 86.6 680.3 108.3 690.0 110.0C699.7 111.7 727.1 102.6 736.0 96.0C744.9 89.4 744.3 65.1 752.0 64.0C759.7 62.9 781.4 86.3 790.0 88.0C798.6 89.7 804.0 71.7 812.0 76.0C820.0 80.3 833.4 114.0 846.0 118.0C858.6 122.0 892.3 106.0 900.0 104.0"/>
+<path pathLength="1" opacity="0.3" style="animation-delay:4.6s;animation-duration:3s" d="M352 126C365.0 121.7 407.7 106.7 430.0 100.0C452.3 93.3 471.0 82.3 486.0 86.0C501.0 89.7 500.3 125.3 520.0 122.0C539.7 118.7 582.3 69.0 604.0 66.0C625.7 63.0 630.0 102.0 650.0 104.0C670.0 106.0 703.0 78.3 724.0 78.0C745.0 77.7 757.0 99.7 776.0 102.0C795.0 104.3 833.0 88.7 838.0 92.0C843.0 95.3 826.3 117.7 806.0 122.0C785.7 126.3 748.7 117.0 716.0 118.0C683.3 119.0 636.0 128.3 610.0 128.0C584.0 127.7 568.3 118.0 560.0 116.0"/>
+<path pathLength="1" opacity="0.5" style="animation-delay:4.8s;animation-duration:3.8s" d="M228 384C258.4 386.8 313.6 394.4 380.0 398.0C446.4 401.6 490.0 402.8 560.0 402.0C630.0 401.2 668.4 393.2 730.0 394.0C791.6 394.8 862.0 400.0 868.0 406.0C874.0 412.0 821.6 419.6 760.0 424.0C698.4 428.4 632.0 429.2 560.0 428.0C488.0 426.8 446.0 422.4 400.0 418.0C354.0 413.6 316.0 410.4 330.0 406.0C344.0 401.6 404.0 395.2 470.0 396.0C536.0 396.8 590.0 403.2 660.0 410.0C730.0 416.8 824.0 423.2 820.0 430.0C816.0 436.8 710.0 442.8 640.0 444.0C570.0 445.2 504.0 437.6 470.0 436.0"/>
+<path pathLength="1" opacity="0.34" style="animation-delay:5.6s;animation-duration:3s" d="M300 372C328.0 376.0 380.0 391.2 440.0 392.0C500.0 392.8 532.0 374.8 600.0 376.0C668.0 377.2 708.0 395.6 780.0 398.0C852.0 400.4 898.0 387.2 960.0 388.0C1022.0 388.8 1086.0 396.8 1090.0 402.0C1094.0 407.2 1026.0 413.6 980.0 414.0C934.0 414.4 884.0 406.0 860.0 404.0"/>
+<path pathLength="1" opacity="0.38" style="animation-delay:6s;animation-duration:2s" d="M740 170C746.5 167.8 807.8 145.5 812.0 146.0C816.2 146.5 779.8 175.6 786.0 176.0C792.2 176.4 874.5 149.1 880.0 150.0C885.5 150.9 840.5 185.1 846.0 186.0C851.5 186.9 935.1 158.7 940.0 160.0C944.9 161.3 898.2 197.8 900.0 200.0C901.8 202.2 954.5 185.5 960.0 184.0"/>
+<path pathLength="1" class="de" opacity="0.4" style="animation-delay:5.4s;animation-duration:2.4s" d="M60 414C70.0 412.0 164.0 391.5 170.0 392.0C176.0 392.5 118.7 419.6 126.0 420.0C133.3 420.4 242.7 395.3 250.0 396.0C257.3 396.7 198.7 427.3 206.0 428.0C213.3 428.7 323.6 403.3 330.0 404.0C336.4 404.7 272.2 434.2 276.0 436.0C279.8 437.8 363.3 425.1 372.0 424.0"/>
+<path pathLength="1" class="de" opacity="0.4" style="animation-delay:7s;animation-duration:2s" d="M880 412C890.0 410.2 983.6 391.3 990.0 392.0C996.4 392.7 942.7 419.6 950.0 420.0C957.3 420.4 1063.3 395.5 1070.0 396.0C1076.7 396.5 1018.5 425.1 1024.0 426.0C1029.5 426.9 1120.4 407.8 1130.0 406.0"/>
+<path pathLength="1" opacity="0.5" style="animation-delay:5.6s;animation-duration:2.4s" d="M452 463C453.6 461.5 459.7 456.1 460.2 455.0C460.7 453.9 454.2 456.6 454.7 457.8C455.3 459.0 459.7 461.9 462.9 461.2C466.1 460.4 470.3 454.8 470.8 454.0C471.3 453.2 465.0 455.3 465.6 457.2C466.1 459.1 470.6 467.6 473.4 463.4C476.2 459.1 479.0 439.4 479.4 436.0C479.8 432.6 475.0 441.1 475.4 446.4C475.8 451.7 479.1 461.2 481.4 462.7C483.7 464.2 485.0 454.5 486.9 454.0C488.8 453.5 489.3 458.3 491.0 460.2C492.6 462.1 493.1 464.3 495.1 463.5C497.0 462.6 500.4 457.0 500.8 456.0C501.2 455.0 496.6 457.5 497.0 458.4C497.4 459.3 500.1 461.7 502.7 460.6C505.3 459.5 509.6 453.8 510.1 453.0C510.6 452.2 504.7 455.1 505.2 456.6C505.7 458.1 509.4 461.1 512.5 460.6C515.7 460.1 520.5 454.7 521.1 454.0C521.6 453.3 514.8 455.6 515.4 457.2C515.9 458.8 521.2 462.7 523.9 462.1C526.6 461.5 528.5 455.0 528.9 454.0C529.2 453.0 525.2 455.8 525.5 457.2C525.9 458.6 528.9 461.9 530.5 461.2C532.1 460.6 532.6 454.2 533.7 454.0C534.8 453.8 535.1 458.4 536.0 460.1C537.0 461.7 536.9 463.7 538.4 462.3C539.9 460.9 543.1 454.1 543.5 453.0C543.8 451.9 539.7 454.6 540.1 456.6C540.4 458.6 543.4 463.7 545.2 463.1C547.0 462.6 547.7 454.1 549.0 454.0C550.4 453.9 550.8 461.0 551.9 462.6C553.1 464.2 553.4 463.6 554.8 462.1C556.3 460.6 558.7 455.9 559.0 455.0C559.3 454.1 550.4 457.0 556.2 457.8C562.1 458.6 572.8 457.6 588.4 459.0C604.0 460.4 625.2 463.8 634.4 465.0"/>
+<path pathLength="1" opacity="0.42" style="animation-delay:6.6s;animation-duration:1.6s" d="M664 457C664.6 455.7 665.9 452.0 667.0 452.0C668.0 452.0 668.3 455.5 669.2 456.4C670.1 457.3 669.5 459.2 671.5 456.5C673.5 453.8 678.7 444.5 679.2 443.0C679.7 441.5 673.5 445.8 674.1 449.0C674.6 452.2 679.5 458.6 681.7 459.2C684.0 459.8 684.1 452.4 685.4 452.0C686.7 451.6 687.1 455.9 688.2 457.2C689.3 458.5 690.0 459.6 691.0 458.6C691.9 457.5 692.2 452.0 692.9 452.0C693.6 452.0 693.8 457.5 694.4 458.8C695.0 460.1 694.1 459.9 695.9 458.5C697.7 457.2 702.9 452.8 703.4 452.0C703.9 451.2 697.9 453.0 698.4 454.4C698.9 455.8 702.8 459.4 705.9 458.8C709.0 458.1 713.3 452.2 713.8 451.2C714.3 450.3 708.0 452.6 708.5 453.9C709.0 455.3 714.3 458.2 716.4 457.8C718.6 457.4 718.3 452.3 719.3 452.0C720.3 451.7 715.0 455.5 721.5 456.1C728.0 456.7 736.4 454.0 751.7 455.0C766.9 456.0 788.5 459.8 797.7 461.0"/>
+<path pathLength="1" class="de" opacity="0.38" style="animation-delay:7s;animation-duration:1.6s" d="M884 150C885.7 148.6 891.7 144.0 892.3 143.2C892.8 142.5 886.2 144.7 886.8 145.9C887.3 147.2 892.7 150.0 895.0 149.5C897.4 149.0 897.4 143.7 898.7 143.4C900.0 143.1 900.4 147.2 901.5 148.1C902.6 149.0 902.3 148.8 904.2 148.0C906.2 147.2 910.6 144.7 911.1 144.3C911.5 143.9 906.1 145.6 906.5 146.1C907.0 146.6 911.1 147.6 913.4 146.8C915.6 146.0 916.3 141.9 917.9 142.2C919.5 142.5 920.0 147.3 921.3 148.1C922.7 148.9 923.0 147.5 924.7 146.2C926.4 144.9 928.0 141.3 929.8 141.6C931.5 141.9 932.1 147.1 933.6 148.0C935.1 148.8 936.1 147.2 937.4 145.8C938.6 144.4 939.1 140.7 940.0 141.0C940.9 141.3 941.2 146.7 941.9 147.6C942.7 148.4 942.5 146.8 943.9 145.3C945.3 143.9 947.2 140.3 949.0 140.4C950.8 140.5 951.3 144.9 952.8 145.8C954.4 146.8 954.7 146.0 956.7 144.9C958.6 143.9 962.3 141.0 962.7 140.6C963.2 140.1 952.7 142.3 958.7 142.7C964.7 143.0 976.8 141.1 992.8 142.2C1008.8 143.3 1029.6 147.0 1038.8 148.2"/>
+<text class="de" x="92" y="466" text-anchor="start" transform="rotate(-2 92 466)" style="animation-delay:5s">every place has a story</text>
+<text class="de" x="1160" y="452" text-anchor="end" transform="rotate(-2 1160 452)" style="animation-delay:7.4s">until it feels like home</text>
+</svg>
+<h1><span class="dev" aria-hidden="true">वास्तुकथा</span>Vastukatha</h1></div><p>Architecture and engineering studio</p></div>
+<nav class="menu" aria-label="Main"><a href="#works">Works</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</section>
+
+<div id="site" hidden>
+<aside><a class="mark" href="#home"><span class="dev" aria-hidden="true">वास्तुकथा</span>Vastukatha</a>
+<div class="menu filters" id="filters" role="group" aria-label="Filter projects"></div>
+<nav class="menu" aria-label="Main"><a href="#works">Works</a><a href="#about">About</a><a href="#contact">Contact</a></nav></aside>
+<main>
+<section id="v-works" aria-label="Works"><ul id="grid"></ul><p class="note" id="sampleP">Sample projects with illustrations, ready to be replaced by photos of real work.</p></section>
+
+<section id="v-about">
+<svg class="sk" viewBox="0 0 1200 500" aria-hidden="true"><use href="#room"/></svg>
+<div class="intro"><div><h1>Vastukatha means stories of buildings</h1>
+<p>Every site has a story, and we design by listening to it first: its slope, its light, and the people who will use it.</p>
+<p>We are a studio of architects and engineers. Drawing and structure develop side by side, so the building we design is the one that gets built.</p></div>
+<svg viewBox="0 0 560 480" role="img" aria-label="Drawing of a two-level building with a tree and figures, with loose patches of colour">
+<path fill="#e0b354" d="M392 96a50 50 0 1 1 100 0 50 50 0 1 1-100 0"/><path fill="#d9796f" d="M20 410c80-40 200-34 300-32s210-10 226 26-130 50-260 50S-20 446 20 410z"/><path fill="#33506b" d="M74 134h296v114H74z"/><path fill="#a9c6da" d="M112 160h206v62H112z"/><path fill="#f1dfd6" d="M150 250h250v146H150z"/><path fill="#a9c6da" d="M182 288h104v108H182z"/><path fill="#6b9068" d="M432 250c-10-44 30-70 60-50 34 6 44 50 20 74-20 24-70 16-80-24z"/>
+<g class="sk" stroke="#1b1b1b" style="stroke-width:3"><path d="M64 128c100-4 200 3 304-1 3 40-2 78 1 118-102 4-200-3-304 1-3-40 2-78-1-118M52 116c110-4 216 3 328-1M52 116l12 12M380 115l-12 12"/><path d="M104 154c70-3 140 2 208 0 2 22-1 42 1 64-70 3-138-2-208 0-3-22 2-42-1-64M156 154l1 64M208 154l-1 64M260 154l1 64"/><path d="M142 246c-3 50 3 100 0 150M392 246c3 50-2 100 1 150M368 246l24 0"/><path d="M174 282c36-3 70 2 106 0 2 38-2 76 1 114M174 282c-3 38 2 76 0 114M226 282l1 114"/><path d="M314 396c2-34-2-68 1-102 16-2 32 1 46 0 2 34-1 68 1 102M352 346l0 9"/><path d="M84 248c2 50-2 100 0 150M96 248c-2 50 2 100 0 150"/><path d="M472 412c4-50-3-98 1-146M473 340c-10-8-18-18-24-28M474 318c10-8 16-16 22-26M472 268c-36 10-58-20-44-46 0-34 34-48 54-32 32-4 50 34 34 60-4 20-24 24-44 18"/><path d="M20 398c170-6 350 6 524-1"/><path d="M430 432c-2-20 0-36 6-50 10 14 12 32 10 50M437 380c-12-3-9-19 1-18s9 17-1 18M112 434c-2-18 0-32 6-44 8 12 10 28 8 44M118 388c-10-2-8-17 1-16s8 15-1 16"/><path d="M64 82c104-3 208 2 304 0M72 72l-16 20M376 72l-16 20"/></g></svg></div>
+<div class="cols"><div><h2>Services</h2><ul>
+<li><h3>Architectural design</h3><p>Homes, workplaces and public buildings, from first sketch to final drawings.</p></li>
+<li><h3>Structural engineering</h3><p>Structural systems, calculations and detailed drawings for new and existing buildings.</p></li>
+<li><h3>Landscape and site planning</h3><p>Levels, drainage, access and planting, planned with the building.</p></li>
+<li><h3>3D visualization</h3><p>Models and rendered views that let you see the project before it is built.</p></li></ul></div>
+<div><h2>How a project runs</h2><ul>
+<li><h3>Site and brief</h3><p>We visit, survey and agree what the project needs, its budget and timing.</p></li>
+<li><h3>Concept design</h3><p>Sketches and models to compare options and settle on a direction.</p></li>
+<li><h3>Technical drawings</h3><p>Architecture and structure worked out together, ready for approval and pricing.</p></li>
+<li><h3>Construction</h3><p>Site visits and answers for the builder until the project is handed over.</p></li></ul></div></div>
+</section>
+
+<section id="v-contact"><h1>Tell us about your project</h1><p>Send a few lines about the site, what you want to build and when you’d like to start.</p>
+<dl id="details"></dl>
+<p class="note" id="sampleC">Sample contact details.</p></section>
+</main></div>
+
+<dialog id="proj" aria-labelledby="pt"><span id="pic"></span><div><h2 id="pt"></h2><p id="pd"></p><button id="more">Next photo</button><button id="next">Next project</button><button id="close">Close</button></div></dialog>
+
+<script src="my-details.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+let timer=0;const done=()=>{clearTimeout(timer);$('home').classList.add('done')};
+const intro=()=>{if(timer)return;const b=$('home').querySelector('.dev').getBoundingClientRect();
+ $('home').style.setProperty('--y',b.top+b.height/2+'px');timer=setTimeout(done,10200)};
+for(const e of ['pointerdown','keydown','orientationchange'])addEventListener(e,()=>{if(timer)done()});
+
+// Drawing helpers for the sample project pictures (ground line at y=200, picture height 240)
+const R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}"/>`;
+const P=(d,f)=>`<path d="${d}" fill="${f}"/>`,C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const L=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+const N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const land=(sky,far,near,g)=>R(0,0,620,240,sky)+P('M0 150L70 84l50 44 80-86 76 80 60-46 90 74 70-60 124 80v100H0z',far)+P('M0 170q90-44 190-14t210-10 220 6v90H0z',near)+R(0,200,620,40,g);
+const tree=(x,s=1,c='#4f7352')=>`<g transform="translate(${x} 202) scale(${s})">${R(-3,-50,6,50,'#4a332a')+C(-14,-58,20,c)+C(14,-62,22,c)+C(0,-82,22,c)+C(8,-76,16,'#fff2')}</g>`;
+const man=(x,y,c)=>C(x,y-20,3.4,'#2a1a18')+P(`M${x-4} ${y-15}h8l2 15h-12z`,c);
+const wins=(x,y,c,n,w,h,gx,gy,f)=>N(n,j=>N(c,i=>R(x+i*(w+gx),y+j*(h+gy),w,h,f)+R(x+i*(w+gx),y+j*(h+gy),w,3,'#0003')));
+
+// Drawings shown until a project has photos (project names and text live in my-details.js)
+const ART=[
+['Hillside house','Residential',1,'A family house set into a slope, with the living floor reaching out over the garden.',land('#a9c6da','#8fa3b8','#7d9a76','#5f7a58')+tree(70,1.1)+R(250,142,220,60,'#d9c7b4')+R(270,152,90,50,'#33506b')+R(314,152,3,50,'#d9c7b4')+R(400,158,26,44,'#7a4a38')+R(170,78,270,62,'#f7f1ea')+R(160,70,292,9,'#3a2a28')+R(186,88,190,42,'#5d86a3')+N(3,i=>R(232+i*48,88,3,42,'#f7f1ea'))+R(376,79,64,61,'#a8644a')+R(170,140,270,5,'#0003')+R(186,142,6,60,'#3a2a28')+R(206,142,6,60,'#3a2a28')+tree(530,1.3,'#5f8560')+man(146,214,'#c98489')],
+['Valley footbridge','Engineering',1,'A steel truss crossing that carries people over the river on two slim piers.',land('#e9c6a8','#c08d80','#7c6a78','#4a6d86')+N(5,i=>R(60+i*120,214+i%2*10,70,2,'#fff4'))+P('M0 130h80l24 110H0zM620 130h-80l-24 110h104z','#5a4a50')+P('M196 128h18l6 100h-30zM406 128h18l6 100h-30z','#d8cdc4')+R(40,122,540,9,'#7d2f2a')+L('M80 122V78h460v44M80 78l46 44 46-44 46 44 46-44 46 44 46-44 46 44 46-44 46 44 46-44','#7d2f2a',5)+N(9,i=>R(124+i*46,78,3,44,'#7d2f2a'))+man(250,122,'#f1dfd6')+man(266,122,'#33506b')+man(452,122,'#e0b354')],
+['Brick apartments','Residential',0,'Stacked homes in brick, each with a planted balcony.',land('#c5d3dc','#a5b4c0','#8a9a86','#8d8580')+R(66,30,168,172,'#a8553f')+N(8,i=>R(66,48+i*20,168,1,'#0002'))+R(58,24,184,8,'#3a2a28')+wins(82,46,3,4,34,24,17,14,'#f3d9a6')+N(4,j=>N(2,i=>R(78+i*102,70+j*38,42,5,'#f1e6da')+R(80+i*102,64+j*38,38,7,'#5f8560',3)))+R(136,172,28,30,'#33211d')+tree(30,.9)+tree(270,1)],
+['Corner tower','Commercial',0,'Offices on a tight corner plot, shaded by deep vertical fins.',land('#efc9a0','#c79a88','#8d7480','#5c5560')+R(20,110,70,92,'#8d6f72')+wins(30,120,3,4,12,10,8,9,'#f3d9a6')+R(214,86,80,116,'#6f5a6a')+wins(224,96,3,5,12,10,10,9,'#f3d9a6')+R(100,22,104,180,'#2f4a63')+N(9,j=>R(100,36+j*18,104,3,'#e9e2da'))+N(8,i=>R(104+i*13.5,22,4,162,'#e9e2da'))+R(166,22,38,180,'#0002')+R(94,16,116,7,'#e9e2da')+R(100,184,104,18,'#f3d9a6')+man(80,216,'#c98489')+man(228,214,'#e0b354')],
+['Community library','Civic',0,'One generous roof over reading rooms that open to the street.',land('#b9cfd2','#93acb3','#7d9a76','#b7a48e')+P('M24 96L150 44l126 52v10H24z','#7a4a38')+P('M150 44l126 52v10H150z','#0002')+R(44,106,212,96,'#f7f1ea')+N(6,i=>R(54+i*34,116,24,86,'#e9b765')+R(54+i*34,150,24,3,'#a8644a'))+N(7,i=>R(43+i*34,106,7,96,'#7a4a38'))+R(20,200,260,8,'#d8cdc4')+man(120,214,'#33506b')+man(196,218,'#a8553f')],
+['Steel frame workshop','Engineering',0,'A long-span frame that keeps the workshop floor free of columns.',land('#d3d8da','#aeb8bd','#98a08f','#a39488')+R(24,98,252,104,'#33506b')+P('M24 98L150 46l126 52z','#5d86a3')+L('M24 98L150 46l126 52zM66 98V81l42 17V63l42 35V46M234 98V81l-42 17V63l-42 35','#f1dfd6',4)+N(5,i=>R(24+i*61.5,98,6,104,'#f1dfd6'))+R(98,134,104,68,'#1f3040')+R(98,134,104,4,'#e0b354')+R(148,134,3,68,'#e0b354')+man(172,214,'#e0b354')],
+['Terraced garden','Landscape',1,'A steep site shaped into walkable terraces with stone walls and a shaded pavilion.',land('#dfe3d2','#a9bba6','#8aa583','#6b8a60')+P('M0 240v-60h620v60z','#7d9a5e')+P('M140 180h480v-34H180z','#c2ad94')+P('M180 146h440v-8H188z','#8fae6d')+P('M270 138h350v-34H300z','#b39c84')+P('M300 104h320v-8H306z','#8fae6d')+N(10,i=>R(196+i*13,186-i*10,14,14+i*10,'#e9dfd2')+R(196+i*13,186-i*10,14,2,'#0003'))+R(410,42,150,8,'#7a4a38')+N(4,i=>R(418+i*43,50,6,48,'#7a4a38'))+R(440,86,90,5,'#e9dfd2')+`<g transform="translate(0 -106)">${tree(590,.8)+tree(370,.7,'#5f8560')}</g>`+tree(70,1.2)+man(130,222,'#c98489')+man(484,98,'#33506b')+N(9,i=>C(346+i*30,136-i%2*3,6,i%2?'#d9796f':'#5f8560'))],
+['Riverside market','Commercial',1,'Folded roofs over open stalls, built from one repeated timber bay.',land('#f0d3b8','#c99a8a','#94806f','#b9a48f')+N(5,i=>P(`M${50+i*104} 104l52-46 52 46v8h-104z`,i%2?'#a8553f':'#c46a4c')+P(`M${102+i*104} 58l52 46v8h-52z`,'#0002'))+R(50,112,520,90,'#5a3a30')+N(5,i=>R(62+i*104,122,80,80,'#f3d9a6')+R(62+i*104,164,80,38,'#7a5140')+R(62+i*104,160,80,6,'#e9dfd2')+N(5,k=>C(72+i*104+k*15,156,6,['#d9796f','#e0b354','#6b9068'][(i+k)%3])))+N(6,i=>R(47+i*104,108,7,96,'#33211d'))+man(170,220,'#33506b')+man(190,220,'#c98489')+man(420,222,'#2f4a63')]];
+const E=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const D=window.SITE||{};
+if(!window.SITE)document.body.insertAdjacentHTML('beforeend','<p id="oops">There is a typing mistake in my-details.js. Check for a missing quote mark or comma.</p>');
+const J=(D.projects||[]).map(p=>({name:p.name||'Untitled',type:p.type||'Other',wide:p.size==='wide',about:p.about||'',photos:[].concat(p.photos||[]).filter(Boolean),art:ART[p.drawing-1]}));
+const draw=j=>j.art?`<svg class="pic" viewBox="0 0 ${j.art[2]?620:300} 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${j.art[4]}</svg>`:'<svg class="pic" viewBox="0 0 300 240" aria-hidden="true"></svg>';
+const img=(j,f)=>`<img class="pic" src="photos/${E(encodeURIComponent(f))}" alt="${E(j.name)}" decoding="async">`;
+const pic=j=>j.photos.length?img(j,j.photos[0]):draw(j);
+$('sampleP').hidden=J.every(j=>j.photos.length);$('sampleC').hidden=!/\.example$/.test(D.email||'');
+const ig=String(D.instagram||'').replace(/^@|.*instagram\.com\/|[/?].*$/g,'');
+$('details').innerHTML=[['Email',D.email,'mailto:'+D.email],['Phone',D.phone,'tel:'+String(D.phone).replace(/[^+\d]/g,'')],['Studio',D.address],['Hours',D.hours],['Instagram',ig&&'@'+ig,'https://www.instagram.com/'+ig]].filter(x=>x[1]).map(([a,b,h])=>`<div><dt>${a}</dt><dd>${h?`<a href="${E(h)}">${E(b)}</a>`:E(b)}</dd></div>`).join('');
+const F=['All',...new Set(J.map(j=>j.type))];let cur='All',at=0;
+const show=()=>{
+ $('filters').innerHTML=F.map(f=>`<button aria-pressed="${f===cur}" data-f="${E(f)}">${E(f)}</button>`).join('');
+ $('grid').innerHTML=J.map((j,i)=>cur==='All'||j.type===cur?`<li class="${j.wide?'w':''}"><button data-i="${i}">${pic(j)}<span>${E(j.name)} <i>| ${E(j.type)}</i></span></button></li>`:'').join('')};
+show();
+$('filters').onclick=e=>{const f=e.target.dataset.f;if(f){cur=f;show();$('filters').querySelector('[aria-pressed=true]').focus()}};
+const open=i=>{at=i;const j=J[i];$('pic').innerHTML=j.photos.length?j.photos.map(f=>img(j,f)).join(''):draw(j);$('pic').scrollLeft=0;$('more').hidden=j.photos.length<2;$('pt').textContent=j.name;$('pd').textContent=j.about;if(!$('proj').open)$('proj').showModal?$('proj').showModal():$('proj').setAttribute('open','')};
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};
+$('more').onclick=()=>{const p=$('pic'),w=p.clientWidth,n=Math.round(p.scrollLeft/w)+1;p.scrollTo({left:n<p.children.length?n*w:0,behavior:'smooth'})};
+$('next').onclick=()=>{let i=at;do i=(i+1)%J.length;while(cur!=='All'&&J[i].type!==cur);open(i)};
+$('close').onclick=()=>$('proj').close?$('proj').close():$('proj').removeAttribute('open');
+$('proj').onclick=e=>{if(e.target===$('proj'))$('proj').close()};
+const go=()=>{
+ const h=location.hash.slice(1),v=['works','about','contact'].includes(h)?h:'home';
+ document.body.dataset.view=v;$('home').hidden=v!=='home';$('site').hidden=v==='home';
+ for(const s of ['works','about','contact'])$('v-'+s).hidden=s!==v;
+ $('filters').hidden=v!=='works';if(v==='home')intro();else if(timer)done();
+ document.querySelectorAll('aside nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ scrollTo(0,0)};
+addEventListener('hashchange',go);go();
+// A photo that can't be found shows its file name, so the mistake is easy to spot
+document.addEventListener('error',e=>{if(e.target.matches?.('img.pic')){const n=decodeURIComponent(e.target.getAttribute('src').slice(7)),t=n.replace(/[&<>]/g,'');e.target.outerHTML=`<svg class="pic" viewBox="0 0 300 240"><text x="150" y="120" fill="#ccc" font-size="13" text-anchor="middle">Photo not found: ${t}</text></svg>`}},true);
+}</script>
+</body>
+</html>
